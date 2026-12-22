@@ -120,7 +120,7 @@ MEASURES = {
     "Snapshot": [
         measure("Validated matches","MAX('Snapshot'[Matches])"),
         measure("Recorded source events","MAX('Snapshot'[Source Events])"),
-        measure("Source files","MAX('Snapshot'[Source Files])"),
+        measure("Source file count","MAX('Snapshot'[Source Files])"),
         measure("Checks passed","MAX('Snapshot'[Passed])"),
         measure("Quality checks","DIVIDE([Checks passed],MAX('Snapshot'[Checks]))",PCT),
         measure("Quality gate",'FORMAT([Checks passed],"0") & "/" & FORMAT(MAX(\'Snapshot\'[Checks]),"0")',"General"),
@@ -289,7 +289,7 @@ def make_model(path):
             columns.append(c)
         t={"name":table,"columns":columns,
            "partitions":[{"name":table,"mode":"import","source":{"type":"m","expression":m}}]}
-        if table in MEASURES:t["measures"]=MEASURES[table]
+        if table in MEASURES:t["measures"]=[m.copy() for m in MEASURES[table]]
         tables.append(t)
     relationships=[{"name":hashlib.sha256("|".join(x).encode()).hexdigest()[:32],
         "fromTable":x[0],"fromColumn":x[1],"toTable":x[2],"toColumn":x[3],
@@ -364,7 +364,7 @@ class Page:
         self.text("footer",24,860,1115,32,note,12,MUTED)
         self.image("source",1208,857,208,34)
     def add(self,key,kind,x,y,w,h,body):
-        i=id_for(self.id,key)
+        i=id_for(self.id,kind,key)
         pos={"x":x,"y":y,"width":w,"height":h,"z":len(self.visuals)*100,"tabOrder":len(self.visuals)*100}
         v={"$schema":VIS_SCHEMA,"name":i,"position":pos,"visual":{"visualType":kind,**body}}
         self.visuals.append(v)
@@ -446,7 +446,7 @@ def make_pages():
         pm("Player shot goals"),pm("Player pass completion"),pm("Player pressures")],pm("Player xG"))
     s=Page("Data operations","Audited local warehouse snapshot  ·  Source provenance, quality gates and execution ledger.",
         "Engineering figures are global, not football slicer-dependent. Warning details are in validation.json.")
-    s.cards([sn("Validated matches"),sn("Recorded source events"),sn("Source files"),sn("Quality gate"),sn("Nonblocking warnings")],126)
+    s.cards([sn("Validated matches"),sn("Recorded source events"),sn("Source file count"),sn("Quality gate"),sn("Nonblocking warnings")],126)
     s.table("coverage",24,252,1392,180,"Source coverage by pinned competition-season",[
         C("Coverage","Competition"),C("Coverage","Season"),C("Coverage","Matches"),C("Coverage","Teams"),
         C("Coverage","Events"),C("Coverage","Files"),C("Coverage","Revision")],C("Coverage","Season"),"Ascending")
@@ -458,7 +458,31 @@ def make_pages():
         C("Pipeline Run","Duration (s)")],C("Pipeline Run","Started UTC"))
     return [p,q,r,s]
 
+def check_model_names(model):
+    """Reject case-insensitive Tabular naming conflicts before exporting a PBIP."""
+    def unique_names(items, scope):
+        names = set()
+        for item in items:
+            key = item["name"].casefold()
+            if key in names:
+                raise ValueError(f"Duplicate name in {scope}: {item['name']}")
+            names.add(key)
+        return names
+    tables = model["model"]["tables"]
+    unique_names(tables, "model tables")
+    all_measures = set()
+    for table in tables:
+        name = table["name"]
+        columns = unique_names(table["columns"], f"{name} columns")
+        measures = unique_names(table.get("measures", []), f"{name} measures")
+        if columns & measures:
+            raise ValueError(f"Measure/column name collision in {name}: {sorted(columns & measures)}")
+        if all_measures & measures:
+            raise ValueError(f"Duplicate measure name across model: {sorted(all_measures & measures)}")
+        all_measures.update(measures)
+
 def check_report(model,pages):
+    check_model_names(model)
     tables={t["name"]:t for t in model["model"]["tables"]}
     cols={name:{c["name"] for c in t["columns"]} for name,t in tables.items()}
     measures={name:{m["name"] for m in t.get("measures",[])} for name,t in tables.items()}
@@ -482,7 +506,10 @@ def check_report(model,pages):
             raise ValueError("Invalid relationship")
     for p in pages:
         positions=[]
+        visual_names=set()
         for v in p.visuals:
+            if v["name"] in visual_names: raise ValueError(f"Duplicate visual ID: {p.name}")
+            visual_names.add(v["name"])
             pos=v["position"];x,y,w,h=[pos[k] for k in ("x","y","width","height")]
             if x<0 or y<0 or x+w>p.WIDTH or y+h>p.HEIGHT: raise ValueError(f"Out-of-bounds visual: {p.name}")
             for a,b,c,d in positions:
@@ -493,7 +520,7 @@ def check_report(model,pages):
                 for pr in state["projections"]:check_field(pr["field"])
             for order in query.get("sortDefinition",{}).get("sort",[]):check_field(order["field"])
     return {"pages":len(pages),"visuals":sum(len(p.visuals) for p in pages),"tables":len(tables),"relationships":len(RELATIONSHIPS),
-            "measures":sum(len(v) for v in measures.values()),"layout_and_bindings":"PASS"}
+            "measures":sum(len(v) for v in measures.values()),"layout_and_bindings":"PASS","case_insensitive_model_names":"PASS","unique_visual_ids":"PASS"}
 
 def theme():
     return {"name":"FootballIntelligence.json","dataColors":[GREEN,CYAN,AMBER,"#B39DDF","#799897","#E7797A"],

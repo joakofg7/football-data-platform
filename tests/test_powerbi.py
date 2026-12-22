@@ -62,6 +62,29 @@ class PowerBIModelTests(unittest.TestCase):
         self.assertEqual(info["relationships"],5)
         self.assertGreater(info["visuals"],40)
         self.assertEqual(info["layout_and_bindings"],"PASS")
+    def test_case_insensitive_measure_column_collision_rejected(self):
+        model=powerbi.make_model("x")
+        snapshot=next(t for t in model["model"]["tables"] if t["name"]=="Snapshot")
+        snapshot["measures"].append(powerbi.measure("sOuRcE fIlEs","1"))
+        with self.assertRaisesRegex(ValueError,"Measure/column name collision"):
+            powerbi.check_report(model,powerbi.make_pages())
+    def test_duplicate_measure_names_across_tables_rejected(self):
+        model=powerbi.make_model("x")
+        snapshot=next(t for t in model["model"]["tables"] if t["name"]=="Snapshot")
+        snapshot["measures"].append(powerbi.measure("gOaLs","1"))
+        with self.assertRaisesRegex(ValueError,"Duplicate measure name across model"):
+            powerbi.check_model_names(model)
+    def test_duplicate_case_insensitive_column_and_table_names_rejected(self):
+        model=powerbi.make_model("x")
+        table=model["model"]["tables"][0]
+        table["columns"].append({**table["columns"][0],"name":table["columns"][0]["name"].swapcase()})
+        with self.assertRaisesRegex(ValueError,"Duplicate name in Match columns"):
+            powerbi.check_model_names(model)
+        model=powerbi.make_model("x")
+        table=model["model"]["tables"][0]
+        model["model"]["tables"].append({**table,"name":table["name"].swapcase()})
+        with self.assertRaisesRegex(ValueError,"Duplicate name in model tables"):
+            powerbi.check_model_names(model)
     def test_no_fact_to_fact_join_or_bidirectional_filters(self):
         model=powerbi.make_model("__FDP_DATA_FOLDER__")["model"]
         self.assertTrue(all(r["toTable"] in ("Match","Team","Player") for r in model["relationships"]))
@@ -72,6 +95,11 @@ class PowerBIModelTests(unittest.TestCase):
         target=next(v for v in p[0].visuals if v["visual"]["visualType"]=="cardVisual")
         target["visual"]["query"]["queryState"]["Data"]["projections"][0]["field"]["Measure"]["Property"]="Missing"
         with self.assertRaisesRegex(ValueError,"Invalid visual binding"):
+            powerbi.check_report(powerbi.make_model("x"),p)
+    def test_duplicate_visual_ids_rejected(self):
+        p=powerbi.make_pages()
+        p[0].visuals[1]["name"]=p[0].visuals[0]["name"]
+        with self.assertRaisesRegex(ValueError,"Duplicate visual ID"):
             powerbi.check_report(powerbi.make_model("x"),p)
     def test_overlapping_visual_fails(self):
         p=powerbi.make_pages()

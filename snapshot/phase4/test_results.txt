@@ -46,6 +46,10 @@ test_duplicate_team_match_rejected (test_powerbi.PowerBIExportTests.test_duplica
 test_score_reconciliation_rejects_changed_goals (test_powerbi.PowerBIExportTests.test_score_reconciliation_rejects_changed_goals) ... ok
 test_unreconciled_ledger_rejected (test_powerbi.PowerBIExportTests.test_unreconciled_ledger_rejected) ... ok
 test_all_visual_fields_and_layouts_valid (test_powerbi.PowerBIModelTests.test_all_visual_fields_and_layouts_valid) ... ok
+test_case_insensitive_measure_column_collision_rejected (test_powerbi.PowerBIModelTests.test_case_insensitive_measure_column_collision_rejected) ... ok
+test_duplicate_case_insensitive_column_and_table_names_rejected (test_powerbi.PowerBIModelTests.test_duplicate_case_insensitive_column_and_table_names_rejected) ... ok
+test_duplicate_measure_names_across_tables_rejected (test_powerbi.PowerBIModelTests.test_duplicate_measure_names_across_tables_rejected) ... ok
+test_duplicate_visual_ids_rejected (test_powerbi.PowerBIModelTests.test_duplicate_visual_ids_rejected) ... ok
 test_model_parameter_and_types (test_powerbi.PowerBIModelTests.test_model_parameter_and_types) ... ok
 test_no_fact_to_fact_join_or_bidirectional_filters (test_powerbi.PowerBIModelTests.test_no_fact_to_fact_join_or_bidirectional_filters) ... ok
 test_overlapping_visual_fails (test_powerbi.PowerBIModelTests.test_overlapping_visual_fails) ... ok
@@ -54,6 +58,6 @@ test_visual_invalid_binding_fails (test_powerbi.PowerBIModelTests.test_visual_in
 test_real_bi_reconciliation (test_powerbi.RealPowerBIExportTests.test_real_bi_reconciliation) ... ok
 
 ----------------------------------------------------------------------
-Ran 54 tests in 23.661s
+Ran 58 tests in 27.157s
 
 OK

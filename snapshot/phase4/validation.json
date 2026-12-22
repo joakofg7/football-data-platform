@@ -42,6 +42,8 @@
     "relationships": 5,
     "measures": 34,
     "layout_and_bindings": "PASS",
+    "case_insensitive_model_names": "PASS",
+    "unique_visual_ids": "PASS",
     "author_cli_validation": {
       "result": "succeeded",
       "errorCount": 0,
@@ -49,7 +51,7 @@
     }
   },
   "automated_tests": {
-    "passed": 54,
+    "passed": 58,
     "failed": 0,
     "skipped": 0
   },
@@ -57,11 +59,13 @@
     "zip_integrity": "PASS",
     "nine_csv_sha256": "PASS",
     "portable_python_preparer": "PASS",
-    "corrupt_data_rejected": "PASS"
+    "corrupt_data_rejected": "PASS",
+    "all_62_visual_definitions_preserved": "PASS"
   },
   "limitations": [
     "Power BI Desktop not available here; M/DAX import and native rendering not executed",
     "Local data only; no Azure or Power BI Service resources provisioned",
     "Windows .cmd wrapper not executed here; Python equivalent tested"
-  ]
+  ],
+  "correction": "Fixed user-reported Desktop case-insensitive Snapshot measure/column collision and duplicate competition-stage visual ID; added regression checks. Desktop retest pending."
 }

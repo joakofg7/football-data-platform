@@ -11,4 +11,6 @@ El informe contiene cuatro páginas: Competition overview, Team performance, Pla
 
 El modelo conserva el grano partido-equipo y partido-jugador; no inventa minutos ni métricas por 90. Los datos detallados y el PBIP privado no se publican en GitHub. La arquitectura Azure sigue preparada y deshabilitada. No se ha generado un PBIX ni publicado el informe en ningún servicio.
 
+La versión corregida resuelve el conflicto de nombres entre columna y medida detectado en la primera apertura en Desktop, y conserva el filtro de fase con identificador independiente. El generador comprueba ambos tipos de conflictos antes de exportar. Falta repetir la apertura y actualización en Windows.
+
 [Guía técnica de reproducción](powerbi_local.md) · [Evidencia agregada](../snapshot/phase4/validation.json).
