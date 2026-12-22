@@ -1,0 +1,34 @@
+FOOTBALL DATA PLATFORM | POWER BI DESKTOP
+Joaquin Ferraro Gutierrez · Football Intelligence
+
+1. Extrae el ZIP COMPLETO en una carpeta local corta (p. ej. C:\FDP).
+   No abras el proyecto directamente desde el ZIP.
+2. Cierra Power BI Desktop si tienes el proyecto abierto.
+   Ejecuta Preparar.cmd (Windows PowerShell incluido en Windows 10/11). No necesita internet ni Python.
+   Alternativa, si tienes Python 3: abre la terminal en esta carpeta y ejecuta:
+       python prepare_local.py
+3. Abre project\FootballDataPlatform.pbip con la version reciente de Power BI Desktop.
+   Si tu version solicita activar PBIP/PBIR, abre Opciones y configuracion > Opciones
+   > Caracteristicas de vista previa y activa las opciones de Power BI Project
+   y formato de informe mejorado si aparecen; reinicia Desktop.
+4. Si el informe abre sin datos, pulsa Inicio > Actualizar y confirma los cambios.
+   Si te pide actualizar DataFolder, usa la ruta absoluta de la carpeta data del ZIP
+   (no selecciones archivos individuales). No requiere cuenta Azure ni servidor.
+5. Comprueba los cuatro tabs y sus filtros. En Competition overview, sin filtros:
+   Mundial 2022 + Eurocopa 2024: 115 partidos y 289 goles.
+   En Data operations: 422.561 eventos fuente, 234 archivos, 29/29 controles,
+   una advertencia no bloqueante. Contrasta con validation.json.
+6. Guarda como PBIX si prefieres un unico archivo local. Conserva el PBIP como
+   fuente editable/versionable. No subas el PBIX, CSV ni cache a GitHub.
+   No uses Publish to web con datos detallados sin revisar los terminos del proveedor.
+
+IMPORTANTE: el informe fuente se ha creado y validado mediante el CLI oficial
+de autoría PBIR, con comprobación estática de campos y reconciliación local.
+Power BI Desktop solo está disponible en Windows: la primera apertura, la
+evaluación de Power Query/DAX y el renderizado nativo quedan por verificar allí.
+Si aparece un error, envía una captura y el texto literal.
+
+Data: StatsBomb Open Data (https://github.com/hudl/open-data).
+Independent educational portfolio; no affiliation or endorsement.
+Los datos agregados se entregan de forma privada; no se incluyen eventos crudos,
+lineups ni almacenes SQLite. Conserva la atribución y el logotipo.

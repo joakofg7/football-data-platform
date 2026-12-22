@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "scope": "local CSV reconciliation, semantic-model contract, visual bounds/bindings and Microsoft PBIR authoring CLI 0.5.0; NOT native Desktop rendering",
+  "coverage": {
+    "matches": 115,
+    "teams": 44,
+    "rostered_players": 1259,
+    "team_match_rows": 230,
+    "player_match_rows": 3587,
+    "players_with_events": 1023,
+    "goals": 289,
+    "shots": 2769,
+    "shot_goals": 276,
+    "xg": 276.712512,
+    "passes_attempted": 122403,
+    "passes_completed": 101720,
+    "player_xg": 276.712512,
+    "pass_completion": 0.8310253833647868,
+    "source_events": 422561,
+    "source_files": 234
+  },
+  "row_counts": {
+    "Match": 115,
+    "Team": 44,
+    "Player": 1259,
+    "Team Match": 230,
+    "Player Match": 3587,
+    "Snapshot": 1,
+    "Quality": 29,
+    "Coverage": 2,
+    "Pipeline Run": 6
+  },
+  "checks": {
+    "passed": 29,
+    "total": 29,
+    "nonblocking_warnings": 1
+  },
+  "report": {
+    "pages": 4,
+    "visuals": 62,
+    "tables": 9,
+    "relationships": 5,
+    "measures": 34,
+    "layout_and_bindings": "PASS",
+    "author_cli_validation": {
+      "result": "succeeded",
+      "errorCount": 0,
+      "warningCount": 0
+    }
+  },
+  "automated_tests": {
+    "passed": 54,
+    "failed": 0,
+    "skipped": 0
+  },
+  "private_package_checks": {
+    "zip_integrity": "PASS",
+    "nine_csv_sha256": "PASS",
+    "portable_python_preparer": "PASS",
+    "corrupt_data_rejected": "PASS"
+  },
+  "limitations": [
+    "Power BI Desktop not available here; M/DAX import and native rendering not executed",
+    "Local data only; no Azure or Power BI Service resources provisioned",
+    "Windows .cmd wrapper not executed here; Python equivalent tested"
+  ]
+}

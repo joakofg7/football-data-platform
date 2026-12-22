@@ -8,6 +8,12 @@
 
 Datos: [StatsBomb Open Data](https://github.com/hudl/open-data). No existe afiliación ni respaldo comercial.
 
+## Fase 4 — informe Power BI local
+
+**PBIP generado y validado estáticamente; pendiente primera apertura en Power BI Desktop.** Cuatro páginas en inglés con filtros nativos, nueve tablas Import, cinco relaciones unidireccionales, 34 medidas DAX y la identidad visual Football Intelligence. Exportación analítica real conciliada y definición PBIR validada por el CLI oficial. No necesita Azure ni Power BI Service.
+
+[Guía de Power BI local](docs/powerbi_local_ES.md) · [Comandos de reproducción](docs/powerbi_local.md) · [Evidencia](snapshot/phase4/validation.json). El generador es público; las tablas privadas y el modelo con datos no se suben a GitHub.
+
 ## Fase 3 — persistencia privada y preparación Azure
 
 **Implementada y validada localmente; sin desplegar recursos de Azure.** Cliente Blob REST, infraestructura Bicep, identidad OIDC restringida a main, automatización manual opt-in y consultas de Power BI. Generaciones inmutables, backups SQLite comprimidos, verificación SHA-256 y publicación condicional con ETag protegen el estado vigente.
@@ -57,7 +63,7 @@ Para exportar solo las tablas agregadas y dimensiones: `python -m fdp run --skip
 
 - Implementado: fuente histórica, adquisición reanudable, transformación relacional, auditoría y exportación para BI.
 - Fase 2 implementada localmente: actualización incremental entre revisiones/competiciones, monitorización y CI configurada.
-- Fase 3 preparada localmente: protocolo de persistencia y automatización, infraestructura Azure como código y consultas BI; pendiente despliegue personal y validación real de Power BI.
+- Fase 3 preparada localmente; Azure permanece sin desplegar. Fase 4: informe PBIP fuente generado, exportación y CLI validados; pendiente importación y renderizado en Desktop.
 - Pendiente: integración en Framer cuando el proyecto esté más avanzado.
 
 No se utilizan datos internos de ningún club ni una API privada. Se descargan archivos JSON publicados por el proveedor; no es una conexión en directo. Los archivos originales, la base de datos y los CSV detallados se excluyen del repositorio y deben regenerarse localmente.

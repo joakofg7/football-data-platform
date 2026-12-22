@@ -28,6 +28,30 @@ jobs:
       - uses: actions/checkout@v4
       - name: Compile Bicep without deploying Azure resources
         run: az bicep build --file infra/main.bicep --stdout > /dev/null
+  powerbi-definition:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate PBIR definitions without Power BI Service or Azure
+        run: |
+          npm install --prefix "$RUNNER_TEMP/fdp-cli" @microsoft/powerbi-report-authoring-cli@0.5.0 --no-audit --no-fund
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from fdp.powerbi import write_project
+          root=Path(os.environ["RUNNER_TEMP"])
+          cli=root/"fdp-cli/node_modules/.bin/powerbi-report-author"
+          r=write_project(root/"powerbi-project","__FDP_DATA_FOLDER__",str(cli))
+          print(json.dumps(r,indent=2))
+          assert r["author_cli_validation"]["errorCount"] == 0
+          assert r["author_cli_validation"]["warningCount"] == 0
+          PY
   full-snapshot:
     if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.full_snapshot)
     needs: unit-tests

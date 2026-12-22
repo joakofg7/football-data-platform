@@ -13,3 +13,8 @@ output/
 
 *.sqlite-wal
 *.sqlite-shm
+
+# Power BI local model caches/imported data
+.pbi/
+*.pbix
+*.abf
