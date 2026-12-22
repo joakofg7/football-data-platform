@@ -1,0 +1,51 @@
+name: Azure private warehouse refresh
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_personal_azure:
+        description: 'Confirm personal Azure subscription, data terms and storage/transfer costs'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: fdp-azure-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && inputs.confirm_personal_azure && vars.FDP_AZURE_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - name: Azure OIDC (no client secret)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+      - name: Restore, refresh and publish private checkpoint
+        env:
+          FDP_ACCOUNT: ${{ vars.FDP_STORAGE_ACCOUNT }}
+        run: |
+          set -euo pipefail
+          test -n "$FDP_ACCOUNT"
+          python -m fdp.cloud refresh --account "$FDP_ACCOUNT" > cloud-refresh.json
+          python -m fdp.cloud verify --account "$FDP_ACCOUNT" > cloud-verify.json
+          python - <<'PY'
+          import json, os
+          a=json.load(open("cloud-refresh.json"))
+          b=json.load(open("cloud-verify.json"))
+          assert a["checkpoint"]["generation"] == b["checkpoint"]["generation"], "Another writer published meanwhile"
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write("### Verified private checkpoint\n")
+              f.write(f"- Matches: {b['summary']['matches']}\n- Events: {b['summary']['events']}\n")
+              f.write(f"- Quality: {a['checkpoint']['quality']['passed']}/{a['checkpoint']['quality']['total']}\n")
+              f.write(f"- Compressed checkpoint + BI bytes: {a['stored_bytes']}\n")
+          PY
+      # No raw datasets, checkpoints, player data, account IDs or manifests are uploaded to Actions artifacts.

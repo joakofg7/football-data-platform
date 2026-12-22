@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "execution_backend": "DirectoryStore (local filesystem protocol; NOT live Azure)",
+  "test_date_utc": "2026-12-22T09:04:11.026264+00:00",
+  "source": "StatsBomb Open Data, World Cup 2022 and Euro 2024, pinned revisions",
+  "quality": {
+    "status": "PASS",
+    "passed": 29,
+    "total": 29,
+    "matches": 115,
+    "events": 422561,
+    "warnings": 1
+  },
+  "coverage": {
+    "partitions": 2,
+    "matches": 115,
+    "unique_teams": 44,
+    "unique_rostered_players": 1259,
+    "events": 422561,
+    "performance_events": 422395,
+    "shootout_events": 166,
+    "team_match_rows": 230,
+    "player_match_rows": 3587,
+    "goals": 289,
+    "source_files": 234,
+    "marginal_coordinate_events": 1
+  },
+  "initial_load": {
+    "inserted": 115,
+    "checkpoint_bytes": 48806407
+  },
+  "second_load": {
+    "inserted": 0,
+    "updated": 0,
+    "unchanged": 115,
+    "removed": 0,
+    "checkpoint_bytes": 48808761
+  },
+  "restore_verification": {
+    "current_generation": "PASS",
+    "historical_generation": "PASS",
+    "sha256_and_bi_manifest": "PASS"
+  },
+  "test_suite": {
+    "passed": 43,
+    "failed": 0,
+    "skipped": 0,
+    "cloud_tests": 16
+  },
+  "limitations": [
+    "No Azure subscription or paid resource deployed",
+    "Azure HTTP adapter tested with mocked requests, no live credentials or blob requests",
+    "Bicep template requires deployment validation",
+    "Power Query templates not executed in Power BI"
+  ]
+}

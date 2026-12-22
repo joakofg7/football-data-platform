@@ -8,13 +8,19 @@
 
 Datos: [StatsBomb Open Data](https://github.com/hudl/open-data). No existe afiliación ni respaldo comercial.
 
+## Fase 3 — persistencia privada y preparación Azure
+
+**Implementada y validada localmente; sin desplegar recursos de Azure.** Cliente Blob REST, infraestructura Bicep, identidad OIDC restringida a main, automatización manual opt-in y consultas de Power BI. Generaciones inmutables, backups SQLite comprimidos, verificación SHA-256 y publicación condicional con ETag protegen el estado vigente.
+
+[Arquitectura y despliegue](docs/cloud_ES.md) · [Guía técnica](docs/cloud.md) · [Evidencia local](snapshot/phase3/local_validation.json).
+
 ## Fase 2 — almacén incremental y monitorización
 
 **Ejecutada localmente:** Mundial 2022 + Eurocopa 2024, 115 partidos, 44 selecciones únicas, 422.561 eventos, 234 archivos de origen, 29/29 controles y 27/27 pruebas. Una coordenada marginal produce una advertencia no bloqueante documentada. Las recargas no reescriben partidos sin cambios; se comprobó también el fallo controlado y la recuperación.
 
 [Guía de operación](docs/operations_ES.md) · [Monitor ES/EN](snapshot/phase2/monitoring.html) · [Evidencia JSON](snapshot/phase2/monitoring.json) · [Pruebas](snapshot/phase2/test_results.txt).
 
-La fase 2 dispone de automatización en GitHub Actions y persistencia local. Los runners de CI son efímeros. Azure y Power BI siguen pendientes de implementación real.
+La fase 2 dispone de automatización en GitHub Actions y persistencia local. Los runners de CI son efímeros. La fase 3 añade el protocolo de persistencia y el código de infraestructura; el despliegue real y Power BI siguen pendientes.
 
 ## Fase 1 — ejecutada y validada
 
@@ -51,7 +57,7 @@ Para exportar solo las tablas agregadas y dimensiones: `python -m fdp run --skip
 
 - Implementado: fuente histórica, adquisición reanudable, transformación relacional, auditoría y exportación para BI.
 - Fase 2 implementada localmente: actualización incremental entre revisiones/competiciones, monitorización y CI configurada.
-- Pendiente: despliegue Azure, persistencia alojada y el informe Power BI real; la documentación y las medidas iniciales están preparadas.
+- Fase 3 preparada localmente: protocolo de persistencia y automatización, infraestructura Azure como código y consultas BI; pendiente despliegue personal y validación real de Power BI.
 - Pendiente: integración en Framer cuando el proyecto esté más avanzado.
 
 No se utilizan datos internos de ningún club ni una API privada. Se descargan archivos JSON publicados por el proveedor; no es una conexión en directo. Los archivos originales, la base de datos y los CSV detallados se excluyen del repositorio y deben regenerarse localmente.

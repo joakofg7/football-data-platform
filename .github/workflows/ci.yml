@@ -22,6 +22,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
+  infrastructure-template:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile Bicep without deploying Azure resources
+        run: az bicep build --file infra/main.bicep --stdout > /dev/null
   full-snapshot:
     if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.full_snapshot)
     needs: unit-tests
@@ -44,6 +50,28 @@ jobs:
         run: FDP_PLATFORM_REAL=1 python -m unittest discover -s tests -v
       - name: Export BI tables locally
         run: python -m fdp.platform export
+      - name: Validate persistent generation protocol on real data (local backend)
+        run: |
+          set -euo pipefail
+          python -m fdp.cloud refresh --local-store output/cloud-ci --offline > output/cloud-initial.json
+          python -m fdp.cloud verify --local-store output/cloud-ci > output/cloud-verify-initial.json
+          python -m fdp.cloud refresh --local-store output/cloud-ci --offline > output/cloud-noop.json
+          python -m fdp.cloud verify --local-store output/cloud-ci > output/cloud-verify-noop.json
+          python - <<'PY'
+          import json, os
+          a=json.load(open("output/cloud-initial.json"))
+          b=json.load(open("output/cloud-noop.json"))
+          v=json.load(open("output/cloud-verify-noop.json"))
+          assert b["checkpoint"]["previous_generation"] == a["checkpoint"]["generation"]
+          assert v["checkpoint"]["generation"] == b["checkpoint"]["generation"]
+          assert sum(x["counts"]["inserted"] for x in a["partitions"]) == 115
+          assert sum(x["counts"]["unchanged"] for x in b["partitions"]) == 115
+          assert all(x["counts"]["inserted"] == x["counts"]["updated"] == x["counts"]["removed"] == 0 for x in b["partitions"])
+          assert v["summary"]["matches"] == 115 and v["summary"]["events"] == 422561
+          assert v["checkpoint"]["quality"]["passed"] == v["checkpoint"]["quality"]["total"] == 29
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as out:
+              out.write("Local generation protocol: 115 matches, 422,561 events, 115 unchanged on refresh; verified SHA-256 and BI manifests. No Azure service used.\n")
+          PY
       - name: Render operations snapshot
         if: always()
         run: |

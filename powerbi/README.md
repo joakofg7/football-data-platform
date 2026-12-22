@@ -30,3 +30,15 @@ Use [Microsoft dimensional-model tutorial](https://learn.microsoft.com/en-us/pow
 Reconcile unfiltered totals against `snapshot/quality_report.json`: 64 matches, 172 goals, 1,453 shots, 68,515 passes, 56,346 completed passes and 155.899 rounded xG. No shoot-out actions included in performance marts. Add the StatsBomb attribution and logo before presenting the report.
 
 Starter measures: [measures.dax](measures.dax). Reusable CSV function: [load_csv.pq](load_csv.pq).
+
+## Phase 3 — private Azure cloud source
+
+Prepared but **not yet executed in Power BI**. Deploy the personal Azure layer using [cloud.md](../docs/cloud.md) first. Use Power BI Desktop Import; publication/sharing and Service refresh are a separate phase.
+
+1. With an Entra account authorized as **Storage Blob Data Reader only on fdp-bi**, obtain the active generation ID in the cloud checkpoint manifest `fdp-bi/current.json` (via a permitted blob read; direct blob URL is `https://<account>.blob.core.windows.net/fdp-bi/current.json`).
+2. In Power Query create two text parameters, `Account` (storage account name) and `Generation` (32-hex generation ID). Create a function named `LoadAzureCsv` from [load_azure.pq](load_azure.pq), select Organizational account when prompted. Use [azure_queries.pq](azure_queries.pq) to create the five independent typed queries (each let/in block is one query). The relationship guide above applies; add other dimensions only if needed. No event-detail table is published.
+3. Use a **fixed** Generation parameter across all tables for a consistent refresh, even if a new generation is published midway. Change the single parameter to the new committed generation before a subsequent refresh. Keep that generation's blobs until the report no longer depends on them.
+4. Reconcile 115 distinct matches, 230 team-match records, 3,587 player-match rows, 289 team goals and 422,561 source events (including shoot-outs; the analytical marts exclude period 5). A total of 29 checks, 29 passed and one nonblocking warning. Source-event count is provenance, not a sum of the player-match fact.
+5. The dynamic URL template and authentication from a container-restricted account need live testing in Desktop and later Service (connector/tenant policies and dynamic source refresh restrictions may apply). No scheduled Service refresh or license is assumed. Do not widen reader permissions to the private state container just to make discovery work; direct blob reads or a separate BI-only storage account are safer alternatives if connector discovery requires account-level access.
+
+Add StatsBomb credit and logo to the report. Never use public Publish to web for private blobs or detailed data.

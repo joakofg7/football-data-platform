@@ -8,6 +8,19 @@
 
 Data: [StatsBomb Open Data](https://github.com/hudl/open-data). No affiliation or endorsement. See [source and data terms](docs/data_source.md).
 
+## Phase 3 — cloud-ready private checkpoint layer (local validation)
+
+**Implemented, not deployed to Azure.** A private Azure Blob adapter, Bicep infrastructure template, main-branch OIDC identity, opt-in manual cloud workflow and Power Query handoff. Immutable generations contain compressed SQLite backups and curated BI CSVs; SHA-256 verification and a conditional ETag publication guard protect the committed snapshot. No paid resources have been provisioned; Azure and Power BI need live acceptance testing.
+
+[Cloud architecture and deployment](docs/cloud.md) · [Spanish guide](docs/cloud_ES.md) · [Local validation](snapshot/phase3/local_validation.json) · [Power BI connector](powerbi/README.md#phase-3-private-azure-cloud-source)
+
+```bash
+python -m fdp.cloud refresh --local-store output/cloud-store
+python -m fdp.cloud verify --local-store output/cloud-store
+```
+
+The repository contains code and aggregate test evidence only. Any real deployment requires a personal subscription, permission to store the data privately, and a cost review. Cloud workflow does not run on push or on a schedule.
+
 ## Phase 2 — incremental warehouse and operational monitoring
 
 **Executed locally on both real competitions:** 115 matches, 44 distinct national teams, 422,561 recorded events, 234 source files, 29/29 quality checks and 27/27 automated tests. One marginal out-of-pitch coordinate produces a documented, non-blocking warning. No-op refreshes retained every match; a controlled source failure and retry are recorded in the ledger.
@@ -23,7 +36,7 @@ python -m fdp.platform export
 python -m fdp.monitor
 ```
 
-Phase 2 preserves Phase 1's standalone CLI. The automated workflow validates the two-partition warehouse on main pushes and manual dispatch, exporting only aggregate monitor evidence. GitHub runners are ephemeral; durable hosted state and an actual Azure deployment/Power BI report remain future phases.
+Phase 2 preserves Phase 1's standalone CLI. The automated workflow validates the two-partition warehouse on main pushes and manual dispatch, exporting only aggregate monitor evidence. GitHub runners are ephemeral; Phase 3 adds the checkpoint protocol and infrastructure template, with hosted deployment and Power BI still pending.
 
 ## Phase 1 — implemented and executed
 
@@ -95,11 +108,11 @@ Separate stages: `python -m fdp fetch`, `python -m fdp verify`, `python -m fdp b
 
 A failed quality gate leaves the prior database in place and writes a failing report; check the command's exit code and report before consuming outputs. A failed transfer can be resumed. The warehouse rebuild is deterministic in analytical outputs, not yet an incremental merge into a persistent cloud warehouse.
 
-## Roadmap — not implemented yet
+## Roadmap
 
 1. **Phase 1**: source, warehouse, validated analytical exports — complete locally.
 2. **Phase 2**: incremental competition-season loading, transactional quality gates, operational history, bilingual local monitor and automated CI configuration — complete locally.
-3. **Phase 3**: actual Azure storage/compute deployment, managed identity and cost review (no resources provisioned).
+3. **Phase 3**: cloud-ready private Blob Storage, OIDC, generation checkpointing and local protocol validation; actual Azure deployment pending.
 4. **Phase 4**: Power BI report with model, measures and refresh against the deployed layer. Preparation guide and DAX starters are included; no PBIX has been produced.
 5. Portfolio case study on Framer, once the implementation is mature.
 
