@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "scope": "Private CSV reconciliation; aggregate snapshot, Chromium desktop and mobile interactions; no live Pages deployment yet",
+  "headline": {
+    "matches": 115,
+    "goals": 289,
+    "shots": 2769,
+    "xg": 276.712512,
+    "source_events": 422561,
+    "quality": "29/29"
+  },
+  "tests": {
+    "python": 61,
+    "failed": 0,
+    "skipped": 0,
+    "browser": [
+      "language switch",
+      "four tabs",
+      "tournament and stage",
+      "team sort",
+      "player ranking",
+      "reset",
+      "operations global invariants",
+      "mobile layout bounds",
+      "no JS errors"
+    ]
+  },
+  "privacy": "Derived tournament/stage and team summaries; curated 12-player rankings by metric per scope. No event or player-match or team-match detail, identifiers, private warehouse, authentication or club data.",
+  "deployment": "GitHub Pages branch main, /docs; pending activation by repository owner."
+}

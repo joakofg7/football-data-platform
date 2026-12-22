@@ -8,9 +8,15 @@
 
 Datos: [StatsBomb Open Data](https://github.com/hudl/open-data). No existe afiliación ni respaldo comercial.
 
+## Fase 5 — demo analítica web
+
+Panel bilingüe interactivo en HTML autónomo: cuatro vistas, filtros por torneo y fase, rendimiento de selecciones y rankings seleccionados de jugadores. Generado a partir del almacén conciliado. Solo publica resultados agregados, la evidencia global de calidad y la atribución StatsBomb. Sin datos detallados, licencias, cuentas ni servicios de pago.
+
+[HTML de la demo](docs/index.html) · [Reproducción y publicación](docs/web_demo.md) · [Validación](snapshot/phase5/validation.json)
+
 ## Fase 4 — informe Power BI local
 
-**PBIP generado y validado estáticamente; pendiente primera apertura en Power BI Desktop.** Cuatro páginas en inglés con filtros nativos, nueve tablas Import, cinco relaciones unidireccionales, 34 medidas DAX y la identidad visual Football Intelligence. Exportación analítica real conciliada y definición PBIR validada por el CLI oficial. No necesita Azure ni Power BI Service.
+**V2 abierto en Power BI Desktop: cuatro páginas renderizadas, cifras principales confirmadas por capturas del usuario. Pendiente comprobar las tablas corregidas en V3.** Cuatro páginas en inglés con filtros nativos, nueve tablas Import, cinco relaciones unidireccionales, 34 medidas DAX y la identidad visual Football Intelligence. Exportación analítica real conciliada y definición PBIR validada por el CLI oficial. No necesita Azure ni Power BI Service.
 
 [Guía de Power BI local](docs/powerbi_local_ES.md) · [Comandos de reproducción](docs/powerbi_local.md) · [Evidencia](snapshot/phase4/validation.json). El generador es público; las tablas privadas y el modelo con datos no se suben a GitHub.
 

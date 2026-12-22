@@ -1,0 +1,68 @@
+test_error_mapping_404_blob_vs_container_and_412 (test_cloud.AzureContractTests.test_error_mapping_404_blob_vs_container_and_412) ... ok
+test_get_returns_etag_for_same_response_bytes (test_cloud.AzureContractTests.test_get_returns_etag_for_same_response_bytes) ... ok
+test_key_and_account_validation (test_cloud.AzureContractTests.test_key_and_account_validation) ... ok
+test_put_uses_bearer_md5_and_compare_and_swap (test_cloud.AzureContractTests.test_put_uses_bearer_md5_and_compare_and_swap) ... ok
+test_transport_error_does_not_expose_token (test_cloud.AzureContractTests.test_transport_error_does_not_expose_token) ... ok
+test_ambiguous_commit_reconciles (test_cloud.CloudTests.test_ambiguous_commit_reconciles) ... ok
+test_bi_allowlist_excludes_event_detail_and_database (test_cloud.CloudTests.test_bi_allowlist_excludes_event_detail_and_database) ... ok
+test_cli_keeps_json_stdout_separate_from_progress (test_cloud.CloudTests.test_cli_keeps_json_stdout_separate_from_progress) ... ok
+test_competing_writer_compare_and_swap (test_cloud.CloudTests.test_competing_writer_compare_and_swap) ... ok
+test_corrupted_bi_detected (test_cloud.CloudTests.test_corrupted_bi_detected) ... ok
+test_corrupted_state_fails_closed (test_cloud.CloudTests.test_corrupted_state_fails_closed) ... ok
+test_initial_publish_restore_verify_and_noop (test_cloud.CloudTests.test_initial_publish_restore_verify_and_noop) ... ok
+test_missing_source_preserves_committed_checkpoint (test_cloud.CloudTests.test_missing_source_preserves_committed_checkpoint) ... ok
+test_pointer_rejects_unexpected_files_and_bad_generation (test_cloud.CloudTests.test_pointer_rejects_unexpected_files_and_bad_generation) ... ok
+test_quality_failure_on_second_partition_keeps_previous_generation (test_cloud.CloudTests.test_quality_failure_on_second_partition_keeps_previous_generation) ... ok
+test_upload_failure_never_commits_pointer (test_cloud.CloudTests.test_upload_failure_never_commits_pointer) ... ok
+test_add_partition_preserves_prior_matches (test_incremental.IncrementalTests.test_add_partition_preserves_prior_matches) ... ok
+test_changed_match_replaced_not_duplicated (test_incremental.IncrementalTests.test_changed_match_replaced_not_duplicated) ... ok
+test_cross_partition_id_collision_rejected (test_incremental.IncrementalTests.test_cross_partition_id_collision_rejected) ... ok
+test_excess_coordinate_rollback (test_incremental.IncrementalTests.test_excess_coordinate_rollback) ... ok
+test_export_manifest_matches_files (test_incremental.IncrementalTests.test_export_manifest_matches_files) ... ok
+test_insert_then_noop_preserves_fact_state (test_incremental.IncrementalTests.test_insert_then_noop_preserves_fact_state) ... ok
+test_marginal_coordinate_preserved_and_flagged (test_incremental.IncrementalTests.test_marginal_coordinate_preserved_and_flagged) ... ok
+test_new_source_revision_does_not_replace_identical_facts (test_incremental.IncrementalTests.test_new_source_revision_does_not_replace_identical_facts) ... ok
+test_quality_gate_rolls_back_replacement (test_incremental.IncrementalTests.test_quality_gate_rolls_back_replacement) ... ok
+test_scoped_removal_requires_consent (test_incremental.IncrementalTests.test_scoped_removal_requires_consent) ... ok
+test_source_error_and_recovery (test_incremental.IncrementalTests.test_source_error_and_recovery) ... ok
+test_expected_coverage_and_noops (test_incremental.RealPlatformTests.test_expected_coverage_and_noops) ... ok
+test_phase1_unchanged (test_incremental.RealPlatformTests.test_phase1_unchanged) ... ok
+test_tampered_snapshot_is_rejected (test_pipeline.IntegrityTests.test_tampered_snapshot_is_rejected) ... ok
+test_event_total_and_source_rows (test_pipeline.RealSnapshotTests.test_event_total_and_source_rows) ... ok
+test_goals_not_shootout (test_pipeline.RealSnapshotTests.test_goals_not_shootout) ... ok
+test_quality_gate (test_pipeline.RealSnapshotTests.test_quality_gate) ... ok
+test_retained_shootout_rows (test_pipeline.RealSnapshotTests.test_retained_shootout_rows) ... ok
+test_completed_and_incomplete_pass (test_pipeline.WarehouseTests.test_completed_and_incomplete_pass) ... ok
+test_duplicate_event_rejected (test_pipeline.WarehouseTests.test_duplicate_event_rejected) ... ok
+test_empty_opponent_preserved (test_pipeline.WarehouseTests.test_empty_opponent_preserved) ... ok
+test_invalid_team_rejected (test_pipeline.WarehouseTests.test_invalid_team_rejected) ... ok
+test_invalid_xg_rejected (test_pipeline.WarehouseTests.test_invalid_xg_rejected) ... ok
+test_missing_location_preserved (test_pipeline.WarehouseTests.test_missing_location_preserved) ... ok
+test_missing_player_allowed (test_pipeline.WarehouseTests.test_missing_player_allowed) ... ok
+test_shootout_excluded (test_pipeline.WarehouseTests.test_shootout_excluded) ... ok
+test_unregistered_player_rejected (test_pipeline.WarehouseTests.test_unregistered_player_rejected) ... ok
+test_curated_data_reconciles (test_powerbi.PowerBIExportTests.test_curated_data_reconciles) ... ok
+test_duplicate_team_match_rejected (test_powerbi.PowerBIExportTests.test_duplicate_team_match_rejected) ... ok
+test_score_reconciliation_rejects_changed_goals (test_powerbi.PowerBIExportTests.test_score_reconciliation_rejects_changed_goals) ... ok
+test_unreconciled_ledger_rejected (test_powerbi.PowerBIExportTests.test_unreconciled_ledger_rejected) ... ok
+test_all_visual_fields_and_layouts_valid (test_powerbi.PowerBIModelTests.test_all_visual_fields_and_layouts_valid) ... ok
+test_case_insensitive_measure_column_collision_rejected (test_powerbi.PowerBIModelTests.test_case_insensitive_measure_column_collision_rejected) ... ok
+test_duplicate_case_insensitive_column_and_table_names_rejected (test_powerbi.PowerBIModelTests.test_duplicate_case_insensitive_column_and_table_names_rejected) ... ok
+test_duplicate_measure_names_across_tables_rejected (test_powerbi.PowerBIModelTests.test_duplicate_measure_names_across_tables_rejected) ... ok
+test_duplicate_visual_ids_rejected (test_powerbi.PowerBIModelTests.test_duplicate_visual_ids_rejected) ... ok
+test_flat_table_keeps_all_measure_bindings_without_active_hierarchy (test_powerbi.PowerBIModelTests.test_flat_table_keeps_all_measure_bindings_without_active_hierarchy) ... ok
+test_model_parameter_and_types (test_powerbi.PowerBIModelTests.test_model_parameter_and_types) ... ok
+test_no_fact_to_fact_join_or_bidirectional_filters (test_powerbi.PowerBIModelTests.test_no_fact_to_fact_join_or_bidirectional_filters) ... ok
+test_overlapping_visual_fails (test_powerbi.PowerBIModelTests.test_overlapping_visual_fails) ... ok
+test_report_contains_native_slicers_and_visuals (test_powerbi.PowerBIModelTests.test_report_contains_native_slicers_and_visuals) ... ok
+test_visual_invalid_binding_fails (test_powerbi.PowerBIModelTests.test_visual_invalid_binding_fails) ... ok
+test_real_bi_reconciliation (test_powerbi.RealPowerBIExportTests.test_real_bi_reconciliation) ... ok
+test_scopes_and_rankings_real_snapshot (test_web_demo.WebDemoTests.test_scopes_and_rankings_real_snapshot) ... ok
+test_summary_only_and_pinned_totals (test_web_demo.WebDemoTests.test_summary_only_and_pinned_totals) ... ok
+
+----------------------------------------------------------------------
+Ran 61 tests in 23.450s
+
+OK
+
+Browser interaction test: PASS: desktop/mobile, language, tabs, tournament/stage filtering, sort, rankings, operations invariants, reset, no JS errors.

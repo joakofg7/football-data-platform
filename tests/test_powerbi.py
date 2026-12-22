@@ -106,6 +106,13 @@ class PowerBIModelTests(unittest.TestCase):
         p[0].visuals[1]["position"]=p[0].visuals[0]["position"].copy()
         with self.assertRaisesRegex(ValueError,"Overlapping"):
             powerbi.check_report(powerbi.make_model("x"),p)
+    def test_flat_table_keeps_all_measure_bindings_without_active_hierarchy(self):
+        for page in powerbi.make_pages()[:3]:
+            table=next(v for v in page.visuals if v["visual"]["visualType"]=="tableEx")
+            projections=table["visual"]["query"]["queryState"]["Values"]["projections"]
+            self.assertGreaterEqual(len(projections),7)
+            self.assertGreaterEqual(sum("Measure" in p["field"] for p in projections),5)
+            self.assertTrue(all("active" not in p for p in projections))
     def test_report_contains_native_slicers_and_visuals(self):
         pages=powerbi.make_pages()
         for p in pages[:3]:

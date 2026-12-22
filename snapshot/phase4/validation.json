@@ -51,7 +51,7 @@
     }
   },
   "automated_tests": {
-    "passed": 58,
+    "passed": 61,
     "failed": 0,
     "skipped": 0
   },
@@ -63,9 +63,13 @@
     "all_62_visual_definitions_preserved": "PASS"
   },
   "limitations": [
-    "Power BI Desktop not available here; M/DAX import and native rendering not executed",
+    "Power BI Desktop unavailable in this environment. V2 headline totals and render observed in user screenshots; V3 table rendering and filter tests require Windows.",
     "Local data only; no Azure or Power BI Service resources provisioned",
     "Windows .cmd wrapper not executed here; Python equivalent tested"
   ],
-  "correction": "Fixed user-reported Desktop case-insensitive Snapshot measure/column collision and duplicate competition-stage visual ID; added regression checks. Desktop retest pending."
+  "correction": "Fixed user-reported Desktop case-insensitive Snapshot measure/column collision and duplicate competition-stage visual ID; added regression checks. Desktop retest pending.",
+  "desktop_acceptance": {
+    "v2": "User confirmed successful opening and supplied four rendered page screenshots with expected headline totals.",
+    "v3": "Table projection correction generated; native rendering, filter interaction and PBIX save pending."
+  }
 }

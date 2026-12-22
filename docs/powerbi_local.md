@@ -1,6 +1,6 @@
 # Phase 4 — Power BI Desktop local report
 
-**Status: source PBIP/PBIR project generated; official authoring CLI validation and real-data export reconciled. Native Desktop import and rendering pending Windows acceptance.** No Azure, Microsoft Fabric capacity or Power BI Service is required.
+**Status: source PBIP/PBIR project generated; official authoring CLI validation and real-data export reconciled. V2 Desktop import and rendering confirmed by user screenshots; V3 table-field correction pending retest.** No Azure, Microsoft Fabric capacity or Power BI Service is required.
 
 ## Why this architecture
 
@@ -37,3 +37,5 @@ The CSV export validates row grain, dimension references, score reconciliation, 
 Source: [StatsBomb Open Data](https://github.com/hudl/open-data). No affiliation or endorsement. See [data terms](data_source.md). Source JSON, local data, generated private PBIP bundle, CSVs, SQLite and PBIX are not stored in GitHub; the repository contains the generator, tests, theme definitions in code and aggregate evidence only. Do not publish the data, PBIX or cached model publicly without confirming source permissions. Power BI Service sharing/licensing is separate; never use Publish to web with private detail. The Framer case study can use an appropriate aggregate-only presentation or reviewed screenshots once Desktop acceptance is complete.
 
 Official documentation: [PBIP projects](https://learn.microsoft.com/power-bi/developer/projects/projects-overview), [PBIR report format](https://learn.microsoft.com/power-bi/developer/projects/projects-report), [semantic model folder](https://learn.microsoft.com/power-bi/developer/projects/projects-dataset), [Power BI Desktop](https://learn.microsoft.com/power-bi/fundamentals/desktop-get-the-desktop).
+
+V2 screenshots from the Windows run showed all four pages and expected headline totals, but flat tables displayed only dimension fields. V3 removes mixed active hierarchy markers from flat table projections following the official table template. The static report definition passes; actual table rendering, slicer response and PBIX save still require Windows acceptance.

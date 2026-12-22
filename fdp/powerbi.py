@@ -400,7 +400,11 @@ class Page:
                 "legend":obj(props(show=len(values)>1,showTitle=False,labelColor=color(TEXT),fontSize=10))},
             "visualContainerObjects":chrome(title),"drillFilterOtherVisuals":True})
     def table(self,key,x,y,w,h,title,refs,sort=None,direction="Descending"):
-        self.add(key,"tableEx",x,y,w,h,{"query":query({"Values":refs},sort,direction),
+        table_query=query({"Values":refs},sort,direction)
+        # Flat tables do not have an active drill level.
+        for projection in table_query["queryState"]["Values"]["projections"]:
+            projection.pop("active",None)
+        self.add(key,"tableEx",x,y,w,h,{"query":table_query,
             "objects":{
                 "columnHeaders":obj(props(fontColor=color(GREEN),backColor=color(PANEL2),fontSize=11,bold=True,wordWrap=True)),
                 "values":obj(props(fontColorPrimary=color(TEXT),fontColorSecondary=color(TEXT),backColorPrimary=color(PANEL),backColorSecondary=color(PANEL2),fontSize=10,wordWrap=False)),

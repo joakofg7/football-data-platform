@@ -8,9 +8,15 @@
 
 Data: [StatsBomb Open Data](https://github.com/hudl/open-data). No affiliation or endorsement. See [source and data terms](docs/data_source.md).
 
+## Phase 5 — browser-based analytical demo
+
+A self-contained bilingual HTML dashboard (four interactive views, tournament/stage filtering, team rankings and curated top-12 player analyses). Generated from the validated private CSV export; published content is limited to derived summary analysis and global quality evidence, with StatsBomb attribution. No credentials, raw events, player-match or team-match CSVs, external dependencies or Power BI Service required.
+
+[Demo source / rendered HTML](docs/index.html) · [Reproduction and publication](docs/web_demo.md) · [Validation](snapshot/phase5/validation.json)
+
 ## Phase 4 — local Power BI project
 
-**Power BI report source generated and validated; Desktop acceptance pending.** Four English-language report pages with native slicers, nine Import tables, five relationships, 34 DAX measures, Football Intelligence theme and source attribution. The nine curated CSVs reconcile against the validated two-tournament warehouse. The official Microsoft authoring CLI passed report-definition validation; no Azure account, Power BI Service deployment or PBIX is assumed.
+**V2 opened in Power BI Desktop and all four pages rendered; the user confirmed the displayed headline totals. V3 table binding correction awaits Desktop recheck.** Four English-language report pages with native slicers, nine Import tables, five relationships, 34 DAX measures, Football Intelligence theme and source attribution. The nine curated CSVs reconcile against the validated two-tournament warehouse. The official Microsoft authoring CLI passed report-definition validation; no Azure account, Power BI Service deployment or PBIX is assumed.
 
 [Local BI architecture and reproduction](docs/powerbi_local.md) · [Spanish guide](docs/powerbi_local_ES.md) · [Validation evidence](snapshot/phase4/validation.json)
 
@@ -126,7 +132,7 @@ A failed quality gate leaves the prior database in place and writes a failing re
 1. **Phase 1**: source, warehouse, validated analytical exports — complete locally.
 2. **Phase 2**: incremental competition-season loading, transactional quality gates, operational history, bilingual local monitor and automated CI configuration — complete locally.
 3. **Phase 3**: cloud-ready private Blob Storage, OIDC, generation checkpointing and local protocol validation; actual Azure deployment pending.
-4. **Phase 4**: local PBIP report/model, real export and CLI validation complete; native Desktop refresh and rendering pending. No PBIX or service deployment.
+4. **Phase 4**: local PBIP report/model, real export and CLI validation complete; V2 rendering confirmed by user screenshots; V3 table correction pending recheck. No PBIX or service deployment.
 5. Portfolio case study on Framer, once the implementation is mature.
 
 No private football-club data is used. Raw datasets, event exports and database outputs remain local; they can be independently regenerated from the original source.
