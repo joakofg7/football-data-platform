@@ -1,0 +1,11 @@
+{
+  "provider": "StatsBomb Open Data",
+  "repository": "https://github.com/hudl/open-data",
+  "revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+  "competition_id": 43,
+  "season_id": 106,
+  "competition_name": "FIFA World Cup",
+  "season": "2022",
+  "expected_matches": 64,
+  "expected_teams": 32
+}

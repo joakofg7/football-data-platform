@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+data/raw/
+output/
+*.log
+*.sqlite
+*.sqlite-journal
+*.part
+*.tmp
+.DS_Store

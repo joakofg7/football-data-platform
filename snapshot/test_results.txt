@@ -1,0 +1,19 @@
+test_tampered_snapshot_is_rejected (test_pipeline.IntegrityTests.test_tampered_snapshot_is_rejected) ... ok
+test_event_total_and_source_rows (test_pipeline.RealSnapshotTests.test_event_total_and_source_rows) ... ok
+test_goals_not_shootout (test_pipeline.RealSnapshotTests.test_goals_not_shootout) ... ok
+test_quality_gate (test_pipeline.RealSnapshotTests.test_quality_gate) ... ok
+test_retained_shootout_rows (test_pipeline.RealSnapshotTests.test_retained_shootout_rows) ... ok
+test_completed_and_incomplete_pass (test_pipeline.WarehouseTests.test_completed_and_incomplete_pass) ... ok
+test_duplicate_event_rejected (test_pipeline.WarehouseTests.test_duplicate_event_rejected) ... ok
+test_empty_opponent_preserved (test_pipeline.WarehouseTests.test_empty_opponent_preserved) ... ok
+test_invalid_team_rejected (test_pipeline.WarehouseTests.test_invalid_team_rejected) ... ok
+test_invalid_xg_rejected (test_pipeline.WarehouseTests.test_invalid_xg_rejected) ... ok
+test_missing_location_preserved (test_pipeline.WarehouseTests.test_missing_location_preserved) ... ok
+test_missing_player_allowed (test_pipeline.WarehouseTests.test_missing_player_allowed) ... ok
+test_shootout_excluded (test_pipeline.WarehouseTests.test_shootout_excluded) ... ok
+test_unregistered_player_rejected (test_pipeline.WarehouseTests.test_unregistered_player_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.543s
+
+OK

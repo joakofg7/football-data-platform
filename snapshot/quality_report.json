@@ -1,0 +1,164 @@
+{
+  "source": {
+    "provider": "StatsBomb Open Data",
+    "repository": "https://github.com/hudl/open-data",
+    "revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+    "competition_id": 43,
+    "season_id": 106,
+    "competition_name": "FIFA World Cup",
+    "season": "2022",
+    "expected_matches": 64,
+    "expected_teams": 32
+  },
+  "summary": {
+    "matches": 64,
+    "teams": 32,
+    "players_in_rosters": 829,
+    "unique_event_players": 680,
+    "event_types": 33,
+    "events": 234637,
+    "analysis_events": 234531,
+    "shootout_events": 106,
+    "team_match_rows": 128,
+    "player_match_rows": 1996,
+    "roster_rows": 3244,
+    "passes": 68515,
+    "completed_passes": 56346,
+    "shots": 1453,
+    "total_xg": 155.899,
+    "goals": 172,
+    "source_files": 130,
+    "source_bytes": 201299284
+  },
+  "checks": [
+    {
+      "id": "fixture_coverage",
+      "observed": 64,
+      "expected": 64,
+      "passed": true
+    },
+    {
+      "id": "team_coverage",
+      "observed": 32,
+      "expected": 32,
+      "passed": true
+    },
+    {
+      "id": "raw_file_coverage",
+      "observed": 130,
+      "expected": 130,
+      "passed": true
+    },
+    {
+      "id": "event_row_count",
+      "observed": 234637,
+      "expected": 234637,
+      "passed": true
+    },
+    {
+      "id": "event_counts_per_match",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "id": "two_team_rows_per_match",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "id": "foreign_key_violations",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "id": "sqlite_integrity",
+      "observed": "ok",
+      "expected": "ok",
+      "passed": true
+    },
+    {
+      "id": "event_id_duplicates",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "id": "event_index_duplicates",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "id": "event_player_without_roster",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "id": "missing_shot_xg",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "id": "invalid_xg",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "id": "missing_pass_completion",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "id": "team_mart_rows",
+      "observed": 128,
+      "expected": 128,
+      "passed": true
+    },
+    {
+      "id": "team_mart_event_reconciliation",
+      "observed": 234531,
+      "expected": 234531,
+      "passed": true
+    },
+    {
+      "id": "team_mart_pass_reconciliation",
+      "observed": 68515,
+      "expected": 68515,
+      "passed": true
+    },
+    {
+      "id": "team_mart_shot_reconciliation",
+      "observed": 1453,
+      "expected": 1453,
+      "passed": true
+    },
+    {
+      "id": "score_reconciliation",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "id": "player_mart_event_reconciliation",
+      "observed": 233443,
+      "expected": 233443,
+      "passed": true
+    },
+    {
+      "id": "pass_completed_bound",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    }
+  ],
+  "passed": 21,
+  "total": 21,
+  "status": "PASS"
+}

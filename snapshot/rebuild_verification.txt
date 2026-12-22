@@ -1,0 +1,5 @@
+data/raw/manifest.json: OK
+output/quality_report.json: OK
+output/bi/fact_team_match.csv: OK
+output/bi/fact_player_match.csv: OK
+output/bi/fact_event.csv: OK

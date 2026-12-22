@@ -1,0 +1,16 @@
+// Define each measure separately in Power BI; not a standalone executable DAX query.
+// Team totals use the team-match fact, not event-row counts.
+Matches = DISTINCTCOUNT(fact_team_match[match_id])
+Goals = SUM(fact_team_match[goals])
+Goals Against = SUM(fact_team_match[goals_against])
+Shots = SUM(fact_team_match[shots])
+xG = SUM(fact_team_match[xg])
+Goals Above xG = [Goals] - [xG]
+Passes Attempted = SUM(fact_team_match[passes_attempted])
+Passes Completed = SUM(fact_team_match[passes_completed])
+Pass Completion = DIVIDE([Passes Completed], [Passes Attempted])
+Pressures = SUM(fact_team_match[pressures])
+Player Shots = SUM(fact_player_match[shots])
+Player xG = SUM(fact_player_match[xg])
+Player Matches With Events = DISTINCTCOUNT(fact_player_match[match_id])
+Performance Events = CALCULATE(COUNTROWS(fact_event), KEEPFILTERS(fact_event[period] < 5))
