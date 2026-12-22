@@ -34,8 +34,9 @@ CREATE TABLE fact_event(
  UNIQUE(match_id,event_index),
  FOREIGN KEY(match_id,team_id) REFERENCES bridge_match_team(match_id,team_id),
  FOREIGN KEY(match_id,team_id,player_id) REFERENCES bridge_match_player(match_id,team_id,player_id),
- CHECK((x IS NULL AND y IS NULL) OR (x BETWEEN 0 AND 120 AND y BETWEEN 0 AND 80)),
- CHECK((end_x IS NULL AND end_y IS NULL) OR (end_x BETWEEN 0 AND 120 AND end_y BETWEEN 0 AND 80))
+ -- Preserve marginal provider coordinates; reject values outside a 0.5-unit tolerance.
+ CHECK((x IS NULL AND y IS NULL) OR (x IS NOT NULL AND y IS NOT NULL AND x BETWEEN -0.5 AND 120.5 AND y BETWEEN -0.5 AND 80.5)),
+ CHECK((end_x IS NULL AND end_y IS NULL) OR (end_x IS NOT NULL AND end_y IS NOT NULL AND end_x BETWEEN -0.5 AND 120.5 AND end_y BETWEEN -0.5 AND 80.5))
 );
 CREATE INDEX ix_event_match_team ON fact_event(match_id,team_id);
 CREATE INDEX ix_event_player ON fact_event(player_id,match_id);

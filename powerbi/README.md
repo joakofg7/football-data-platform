@@ -1,6 +1,6 @@
 # Power BI handoff — starter model, not an executed report
 
-The local pipeline produces UTF-8 CSV files in `output/bi`. Import using Power Query; the DAX and relationship specifications below are **initial templates that have not yet been executed in Power BI Desktop**. No PBIX, PBIP or service deployment is claimed.
+The local phase-1 pipeline produces UTF-8 CSV files in `output/bi`; the phase-2 incremental warehouse exports to `output/platform/bi` using `python -m fdp.platform export`. Phase-2 monitoring totals are 115 matches and 289 final-score goals across two competitions; all example Phase-1 reconciliation totals below are World Cup-only. For spatial visuals filter x/y and end coordinates to nominal bounds (0–120, 0–80); marginal values remain in the warehouse. Import using Power Query; the DAX and relationship specifications below are **initial templates that have not yet been executed in Power BI Desktop**. No PBIX, PBIP or service deployment is claimed.
 
 ## Setup
 

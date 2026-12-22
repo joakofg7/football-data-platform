@@ -8,6 +8,14 @@
 
 Datos: [StatsBomb Open Data](https://github.com/hudl/open-data). No existe afiliación ni respaldo comercial.
 
+## Fase 2 — almacén incremental y monitorización
+
+**Ejecutada localmente:** Mundial 2022 + Eurocopa 2024, 115 partidos, 44 selecciones únicas, 422.561 eventos, 234 archivos de origen, 29/29 controles y 27/27 pruebas. Una coordenada marginal produce una advertencia no bloqueante documentada. Las recargas no reescriben partidos sin cambios; se comprobó también el fallo controlado y la recuperación.
+
+[Guía de operación](docs/operations_ES.md) · [Monitor ES/EN](snapshot/phase2/monitoring.html) · [Evidencia JSON](snapshot/phase2/monitoring.json) · [Pruebas](snapshot/phase2/test_results.txt).
+
+La fase 2 dispone de automatización en GitHub Actions y persistencia local. Los runners de CI son efímeros. Azure y Power BI siguen pendientes de implementación real.
+
 ## Fase 1 — ejecutada y validada
 
 Caso de estudio: Mundial masculino de 2022, con 64 encuentros, 32 selecciones, 234.637 eventos y 829 jugadores registrados en las convocatorias de la fuente (680 con al menos un evento en los periodos 1–4). Se conservan 106 eventos de tanda, pero se excluyen al calcular las métricas de rendimiento. Se han generado 128 filas equipo-partido y 1.996 filas jugador-partido con eventos.
@@ -42,8 +50,8 @@ Para exportar solo las tablas agregadas y dimensiones: `python -m fdp run --skip
 ### Alcance y siguientes fases
 
 - Implementado: fuente histórica, adquisición reanudable, transformación relacional, auditoría y exportación para BI.
-- Configurado, pendiente de ejecutar en GitHub: CI y regeneración completa manual.
-- Pendiente: actualización incremental entre revisiones/competiciones, monitorización persistente, despliegue Azure y el informe Power BI real; la documentación y las medidas iniciales están preparadas.
+- Fase 2 implementada localmente: actualización incremental entre revisiones/competiciones, monitorización y CI configurada.
+- Pendiente: despliegue Azure, persistencia alojada y el informe Power BI real; la documentación y las medidas iniciales están preparadas.
 - Pendiente: integración en Framer cuando el proyecto esté más avanzado.
 
 No se utilizan datos internos de ningún club ni una API privada. Se descargan archivos JSON publicados por el proveedor; no es una conexión en directo. Los archivos originales, la base de datos y los CSV detallados se excluyen del repositorio y deben regenerarse localmente.

@@ -10,3 +10,6 @@ output/
 *.part
 *.tmp
 .DS_Store
+
+*.sqlite-wal
+*.sqlite-shm

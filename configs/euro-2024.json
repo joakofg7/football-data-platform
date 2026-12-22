@@ -1,0 +1,11 @@
+{
+  "provider": "StatsBomb Open Data",
+  "repository": "https://github.com/hudl/open-data",
+  "revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+  "competition_id": 55,
+  "season_id": 282,
+  "competition_name": "UEFA Euro",
+  "season": "2024",
+  "expected_matches": 51,
+  "expected_teams": 24
+}

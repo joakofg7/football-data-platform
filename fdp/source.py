@@ -26,9 +26,9 @@ def atomic_json(path: Path, data) -> None:
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(path)
 
-def files_for(matches):
+def files_for(matches, config=CONFIG):
     result = {"competitions.json": "competitions.json",
-              "matches.json": f"matches/{CONFIG['competition_id']}/{CONFIG['season_id']}.json"}
+              "matches.json": f"matches/{config['competition_id']}/{config['season_id']}.json"}
     for m in matches:
         mid = int(m["match_id"])
         for typ in ("events", "lineups"):
@@ -36,19 +36,20 @@ def files_for(matches):
             result[rel] = rel
     return result
 
-def download(raw: Path, workers: int = 8, refresh: bool = False):
+def download(raw: Path, workers: int = 8, refresh: bool = False, config=CONFIG):
+    base_url = "https://raw.githubusercontent.com/hudl/open-data/" + config["revision"] + "/data/"
     raw.mkdir(parents=True, exist_ok=True)
     old = {}
     manifest = raw / "manifest.json"
     if manifest.exists():
         previous = read_json(manifest)
-        if previous["source"]["revision"] != CONFIG["revision"]:
-            raise ValueError("Cache belongs to another revision. Use a new raw directory.")
+        if previous["source"] != config:
+            raise ValueError("Cache belongs to another source configuration. Use a new raw directory.")
         old = {r["path"]: r for r in previous["files"]}
     def fetch(pair):
         local, upstream = pair
         dest = raw / local
-        url = BASE + upstream
+        url = base_url + upstream
         dest.parent.mkdir(parents=True, exist_ok=True)
         cached = False
         if dest.exists() and not refresh:
@@ -80,12 +81,12 @@ def download(raw: Path, workers: int = 8, refresh: bool = False):
                 "bytes": dest.stat().st_size, "rows": len(obj),
                 "retrieved_at_utc": old[local]["retrieved_at_utc"] if cached else dt.datetime.now(dt.timezone.utc).isoformat()}
     # Fetch the fixture inventory first; the rest is derived from it.
-    base = files_for([])
+    base = files_for([], config)
     records = [fetch(pair) for pair in base.items()]
     matches = read_json(raw / "matches.json")
-    if len(matches) != CONFIG["expected_matches"] or len({m["match_id"] for m in matches}) != len(matches):
+    if len(matches) != config["expected_matches"] or len({m["match_id"] for m in matches}) != len(matches):
         raise ValueError("Fixture coverage or uniqueness failed")
-    pending = {k:v for k,v in files_for(matches).items() if k not in base}
+    pending = {k:v for k,v in files_for(matches, config).items() if k not in base}
     # Checkpoint successes even if another download fails; retry resumes from hashes.
     errors = []
     with cf.ThreadPoolExecutor(max_workers=workers) as pool:
@@ -96,22 +97,23 @@ def download(raw: Path, workers: int = 8, refresh: bool = False):
             except Exception as e:
                 errors.append(str(e))
             if i % 8 == 0 or i == len(futures):
-                atomic_json(manifest, {"source": CONFIG, "files": sorted(records, key=lambda x:x["path"])})
+                atomic_json(manifest, {"source": config, "files": sorted(records, key=lambda x:x["path"])})
                 print(f"Acquired/verified {len(records)}/{len(pending)+2} files", flush=True)
     if errors:
         raise RuntimeError("\n".join(errors))
     return read_json(manifest)
 
-def verify(raw: Path):
+def verify(raw: Path, config=CONFIG):
+    base_url = "https://raw.githubusercontent.com/hudl/open-data/" + config["revision"] + "/data/"
     manifest = read_json(raw / "manifest.json")
-    if manifest["source"] != CONFIG:
+    if manifest["source"] != config:
         raise ValueError("Manifest and configuration differ")
-    paths = files_for(read_json(raw / "matches.json"))
+    paths = files_for(read_json(raw / "matches.json"), config)
     entries = manifest["files"]
     if {r["path"] for r in entries} != set(paths) or len(entries) != len(paths):
         raise ValueError("Missing or repeated source entries")
     for record in entries:
         local = raw / record["path"]
-        if record["url"] != BASE + paths[record["path"]] or local.stat().st_size != record["bytes"] or digest(local) != record["sha256"]:
+        if record["url"] != base_url + paths[record["path"]] or local.stat().st_size != record["bytes"] or digest(local) != record["sha256"]:
             raise ValueError(f"Integrity failure: {record['path']}")
     return manifest

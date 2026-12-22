@@ -8,6 +8,23 @@
 
 Data: [StatsBomb Open Data](https://github.com/hudl/open-data). No affiliation or endorsement. See [source and data terms](docs/data_source.md).
 
+## Phase 2 — incremental warehouse and operational monitoring
+
+**Executed locally on both real competitions:** 115 matches, 44 distinct national teams, 422,561 recorded events, 234 source files, 29/29 quality checks and 27/27 automated tests. One marginal out-of-pitch coordinate produces a documented, non-blocking warning. No-op refreshes retained every match; a controlled source failure and retry are recorded in the ledger.
+
+[Technical operations guide](docs/operations.md) · [Monitoring evidence](snapshot/phase2/monitoring.json) · [Download/open the bilingual HTML monitor](snapshot/phase2/monitoring.html) · [Test results](snapshot/phase2/test_results.txt)
+
+```bash
+python -m fdp.platform run --raw data/raw/world-cup
+python -m fdp.platform run --raw data/raw/world-cup --offline
+python -m fdp.platform run --config configs/euro-2024.json --raw data/raw/euro
+python -m fdp.platform run --config configs/euro-2024.json --raw data/raw/euro --offline
+python -m fdp.platform export
+python -m fdp.monitor
+```
+
+Phase 2 preserves Phase 1's standalone CLI. The automated workflow validates the two-partition warehouse on main pushes and manual dispatch, exporting only aggregate monitor evidence. GitHub runners are ephemeral; durable hosted state and an actual Azure deployment/Power BI report remain future phases.
+
 ## Phase 1 — implemented and executed
 
 A pinned historical snapshot of the 2022 men's FIFA World Cup. This is **not live data**, not a direct StatsBomb API connection and not a club deployment.
@@ -81,7 +98,7 @@ A failed quality gate leaves the prior database in place and writes a failing re
 ## Roadmap — not implemented yet
 
 1. **Phase 1**: source, warehouse, validated analytical exports — complete locally.
-2. **Phase 2**: automated GitHub CI/manual full validation, a multi-competition incremental manifest/merge strategy, monitoring and operational run history. The included workflow is configured but not yet executed on GitHub.
+2. **Phase 2**: incremental competition-season loading, transactional quality gates, operational history, bilingual local monitor and automated CI configuration — complete locally.
 3. **Phase 3**: actual Azure storage/compute deployment, managed identity and cost review (no resources provisioned).
 4. **Phase 4**: Power BI report with model, measures and refresh against the deployed layer. Preparation guide and DAX starters are included; no PBIX has been produced.
 5. Portfolio case study on Framer, once the implementation is mature.

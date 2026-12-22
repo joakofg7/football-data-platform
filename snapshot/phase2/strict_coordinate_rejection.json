@@ -1,0 +1,234 @@
+{
+  "source": "StatsBomb Open Data",
+  "warehouse_last_committed_run": "c3945ba7-6862-4e41-a33b-b1e4e704fe3b",
+  "ledger_matches_committed_run": true,
+  "current_quality": {
+    "summary": {
+      "partitions": 1,
+      "matches": 64,
+      "unique_teams": 32,
+      "unique_rostered_players": 829,
+      "events": 234637,
+      "performance_events": 234531,
+      "shootout_events": 106,
+      "team_match_rows": 128,
+      "player_match_rows": 1996,
+      "goals": 172,
+      "source_files": 130
+    },
+    "partitions": [
+      {
+        "partition_key": "43-106",
+        "competition": "FIFA World Cup",
+        "season": "2022",
+        "revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "matches": 64,
+        "teams": 32,
+        "events": 234637,
+        "source_files": 130
+      }
+    ],
+    "checks": [
+      {
+        "id": "43-106/matches",
+        "observed": 64,
+        "expected": 64,
+        "passed": true
+      },
+      {
+        "id": "43-106/teams",
+        "observed": 32,
+        "expected": 32,
+        "passed": true
+      },
+      {
+        "id": "43-106/source_files",
+        "observed": 130,
+        "expected": 130,
+        "passed": true
+      },
+      {
+        "id": "43-106/source_event_rows",
+        "observed": 234637,
+        "expected": 234637,
+        "passed": true
+      },
+      {
+        "id": "43-106/events",
+        "observed": 234637,
+        "expected": 234637,
+        "passed": true
+      },
+      {
+        "id": "foreign_keys",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "id": "sqlite_integrity",
+        "observed": "ok",
+        "expected": "ok",
+        "passed": true
+      },
+      {
+        "id": "match_state_coverage",
+        "observed": 64,
+        "expected": 64,
+        "passed": true
+      },
+      {
+        "id": "events_by_match",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "id": "roster_rows_by_match",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "id": "two_teams_per_match",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "id": "unique_event_ids",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "id": "unique_event_indexes",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "id": "missing_shot_xg",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "id": "invalid_xg",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "id": "missing_pass_completion",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "id": "team_mart_rows",
+        "observed": 128,
+        "expected": 128,
+        "passed": true
+      },
+      {
+        "id": "team_event_reconciliation",
+        "observed": 234531,
+        "expected": 234531,
+        "passed": true
+      },
+      {
+        "id": "team_pass_reconciliation",
+        "observed": 68515,
+        "expected": 68515,
+        "passed": true
+      },
+      {
+        "id": "team_shot_reconciliation",
+        "observed": 1453,
+        "expected": 1453,
+        "passed": true
+      },
+      {
+        "id": "score_reconciliation",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "id": "player_event_reconciliation",
+        "observed": 233443,
+        "expected": 233443,
+        "passed": true
+      },
+      {
+        "id": "pass_completion_bounds",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      }
+    ],
+    "passed": 23,
+    "total": 23,
+    "status": "PASS"
+  },
+  "runs": [
+    {
+      "run_id": "942a24d7-a155-4266-8ccf-5b0706194fea",
+      "partition_key": "55-282",
+      "revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+      "started_utc": "2026-12-22T08:47:59.382534+00:00",
+      "ended_utc": "2026-12-22T08:48:00.618069+00:00",
+      "status": "FAILED",
+      "inserted": 0,
+      "updated": 0,
+      "unchanged": 0,
+      "removed": 0,
+      "duration_seconds": 1.236,
+      "acquisition_seconds": 0.12060414600000513,
+      "load_seconds": null,
+      "quality_seconds": null,
+      "checks_passed": null,
+      "checks_total": null,
+      "error": "CHECK constraint failed: (x IS NULL AND y IS NULL) OR (x BETWEEN 0 AND 120 AND y BETWEEN 0 AND 80)"
+    },
+    {
+      "run_id": "c3945ba7-6862-4e41-a33b-b1e4e704fe3b",
+      "partition_key": "43-106",
+      "revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+      "started_utc": "2026-12-22T08:47:53.818348+00:00",
+      "ended_utc": "2026-12-22T08:47:56.829609+00:00",
+      "status": "SUCCEEDED",
+      "inserted": 0,
+      "updated": 0,
+      "unchanged": 64,
+      "removed": 0,
+      "duration_seconds": 3.012,
+      "acquisition_seconds": 0.159,
+      "load_seconds": 0.005,
+      "quality_seconds": 2.832,
+      "checks_passed": 23,
+      "checks_total": 23,
+      "error": null
+    },
+    {
+      "run_id": "85f2d9ff-9438-403d-a9d7-a0543b02b2ff",
+      "partition_key": "43-106",
+      "revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+      "started_utc": "2026-12-22T08:47:35.135525+00:00",
+      "ended_utc": "2026-12-22T08:47:46.259687+00:00",
+      "status": "SUCCEEDED",
+      "inserted": 64,
+      "updated": 0,
+      "unchanged": 0,
+      "removed": 0,
+      "duration_seconds": 11.129,
+      "acquisition_seconds": 1.213,
+      "load_seconds": 6.599,
+      "quality_seconds": 3.118,
+      "checks_passed": 23,
+      "checks_total": 23,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "source": "StatsBomb Open Data",
+  "warehouse_last_committed_run": "5fd7f94f-cf57-48c0-8354-0133c51dae99",
+  "ledger_matches_committed_run": true,
+  "current_quality": {
+    "summary": {
+      "partitions": 2,
+      "matches": 115,
+      "unique_teams": 44,
+      "unique_rostered_players": 1259,
+      "events": 422561,
+      "performance_events": 422395,
+      "shootout_events": 166,
+      "team_match_rows": 230,
+      "player_match_rows": 3587,
+      "goals": 289,
+      "source_files": 234,
+      "marginal_coordinate_events": 1
+    },
+    "partitions": [
+      {
+        "partition_key": "43-106",
+        "competition": "FIFA World Cup",
+        "season": "2022",
+        "revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "matches": 64,
+        "teams": 32,
+        "events": 234637,
+        "source_files": 130
+      },
+      {
+        "partition_key": "55-282",
+        "competition": "UEFA Euro",
+        "season": "2024",
+        "revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "matches": 51,
+        "teams": 24,
+        "events": 187924,
+        "source_files": 104
+      }
+    ],
+    "checks": [
+      {
+        "id": "43-106/matches",
+        "observed": 64,
+        "expected": 64,
+        "passed": true
+      },
+      {
+        "id": "43-106/teams",
+        "observed": 32,
+        "expected": 32,
+        "passed": true
+      },
+      {
+        "id": "43-106/source_files",
+        "observed": 130,
+        "expected": 130,
+        "passed": true
+      },
+      {
+        "id": "43-106/source_event_rows",
+        "observed": 234637,
+        "expected": 234637,
+        "passed": true
+      },
+      {
+        "id": "43-106/events",
+        "observed": 234637,
+        "expected": 234637,
+        "passed": true
+      },
+      {
+        "id": "55-282/matches",
+        "observed": 51,
+        "expected": 51,
+        "passed": true
+      },
+      {
+        "id": "55-282/teams",
+        "observed": 24,
+        "expected": 24,
+        "passed": true
+      },
+      {
+        "id": "55-282/source_files",
+        "observed": 104,
+        "expected": 104,
+        "passed": true
+      },
+      {
+        "id": "55-282/source_event_rows",
+        "observed": 187924,
+        "expected": 187924,
+        "passed": true
+      },
+      {
+        "id": "55-282/events",
+        "observed": 187924,
+        "expected": 187924,
+        "passed": true
+      },
+      {
+        "id": "foreign_keys",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "id": "sqlite_integrity",
+        "observed": "ok",
+        "expected": "ok",
+        "passed": true
+      },
+      {
+        "id": "match_state_coverage",
+        "observed": 115,
+        "expected": 115,
+        "passed": true
+      },
+      {
+        "id": "events_by_match",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "id": "roster_rows_by_match",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "id": "two_teams_per_match",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "id": "unique_event_ids",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "id": "unique_event_indexes",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "id": "missing_shot_xg",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "id": "invalid_xg",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "id": "missing_pass_completion",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "id": "team_mart_rows",
+        "observed": 230,
+        "expected": 230,
+        "passed": true
+      },
+      {
+        "id": "team_event_reconciliation",
+        "observed": 422395,
+        "expected": 422395,
+        "passed": true
+      },
+      {
+        "id": "team_pass_reconciliation",
+        "observed": 122403,
+        "expected": 122403,
+        "passed": true
+      },
+      {
+        "id": "team_shot_reconciliation",
+        "observed": 2769,
+        "expected": 2769,
+        "passed": true
+      },
+      {
+        "id": "score_reconciliation",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "id": "player_event_reconciliation",
+        "observed": 420455,
+        "expected": 420455,
+        "passed": true
+      },
+      {
+        "id": "pass_completion_bounds",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "id": "coordinate_tolerance",
+        "observed": 0,
+        "expected": 0,
+        "passed": true
+      }
+    ],
+    "passed": 29,
+    "total": 29,
+    "warnings": [
+      {
+        "id": "coordinates_outside_nominal_pitch",
+        "affected_events": 1,
+        "action": "Original coordinates preserved; exclude out-of-field points in pitch maps."
+      }
+    ],
+    "status": "PASS"
+  },
+  "runs": [
+    {
+      "run_id": "bc36c0ac-feb3-4f62-a64c-7d7645e07ce2",
+      "partition_key": "55-282",
+      "revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+      "started_utc": "2026-12-22T08:50:14.497569+00:00",
+      "ended_utc": "2026-12-22T08:50:14.501912+00:00",
+      "status": "FAILED",
+      "inserted": 0,
+      "updated": 0,
+      "unchanged": 0,
+      "removed": 0,
+      "duration_seconds": 0.005,
+      "acquisition_seconds": null,
+      "load_seconds": null,
+      "quality_seconds": null,
+      "checks_passed": null,
+      "checks_total": null,
+      "error": "[Errno 2] No such file or directory: 'data/raw/not-present-for-failure-test/manifest.json'"
+    },
+    {
+      "run_id": "5fd7f94f-cf57-48c0-8354-0133c51dae99",
+      "partition_key": "55-282",
+      "revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+      "started_utc": "2026-12-22T08:49:38.832947+00:00",
+      "ended_utc": "2026-12-22T08:49:44.635466+00:00",
+      "status": "SUCCEEDED",
+      "inserted": 0,
+      "updated": 0,
+      "unchanged": 51,
+      "removed": 0,
+      "duration_seconds": 5.803,
+      "acquisition_seconds": 0.119,
+      "load_seconds": 0.005,
+      "quality_seconds": 5.671,
+      "checks_passed": 29,
+      "checks_total": 29,
+      "error": null
+    },
+    {
+      "run_id": "42bd2b84-135b-4a54-b30c-1bca4ef8fb01",
+      "partition_key": "55-282",
+      "revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+      "started_utc": "2026-12-22T08:49:20.476827+00:00",
+      "ended_utc": "2026-12-22T08:49:33.026281+00:00",
+      "status": "SUCCEEDED",
+      "inserted": 51,
+      "updated": 0,
+      "unchanged": 0,
+      "removed": 0,
+      "duration_seconds": 12.55,
+      "acquisition_seconds": 0.127,
+      "load_seconds": 6.027,
+      "quality_seconds": 6.121,
+      "checks_passed": 29,
+      "checks_total": 29,
+      "error": null
+    },
+    {
+      "run_id": "e3493743-49ec-463c-8433-7cf68a2a10b5",
+      "partition_key": "43-106",
+      "revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+      "started_utc": "2026-12-22T08:49:14.225471+00:00",
+      "ended_utc": "2026-12-22T08:49:17.323421+00:00",
+      "status": "SUCCEEDED",
+      "inserted": 0,
+      "updated": 0,
+      "unchanged": 64,
+      "removed": 0,
+      "duration_seconds": 3.099,
+      "acquisition_seconds": 0.149,
+      "load_seconds": 0.005,
+      "quality_seconds": 2.885,
+      "checks_passed": 24,
+      "checks_total": 24,
+      "error": null
+    },
+    {
+      "run_id": "f68ebd0b-1726-479d-9bb9-29f012afe7e5",
+      "partition_key": "43-106",
+      "revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+      "started_utc": "2026-12-22T08:49:00.949514+00:00",
+      "ended_utc": "2026-12-22T08:49:11.286699+00:00",
+      "status": "SUCCEEDED",
+      "inserted": 64,
+      "updated": 0,
+      "unchanged": 0,
+      "removed": 0,
+      "duration_seconds": 10.344,
+      "acquisition_seconds": 0.193,
+      "load_seconds": 6.744,
+      "quality_seconds": 3.237,
+      "checks_passed": 24,
+      "checks_total": 24,
+      "error": null
+    }
+  ]
+}
