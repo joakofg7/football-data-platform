@@ -1,0 +1,89 @@
+# Football Data Platform
+
+**A reproducible event-data warehouse for football analytics.** Independent educational portfolio project by Joaquín Ferraro Gutiérrez.
+
+[Read in Spanish](README_ES.md) · [Data model](docs/model.md) · [Power BI setup](powerbi/README.md) · [Validation snapshot](snapshot/quality_report.json)
+
+![StatsBomb source attribution](assets/statsbomb-logo-compact.png)
+
+Data: [StatsBomb Open Data](https://github.com/hudl/open-data). No affiliation or endorsement. See [source and data terms](docs/data_source.md).
+
+## Phase 1 — implemented and executed
+
+A pinned historical snapshot of the 2022 men's FIFA World Cup. This is **not live data**, not a direct StatsBomb API connection and not a club deployment.
+
+| Coverage / validation | Result |
+|---|---:|
+| Matches | 64 |
+| National teams | 32 |
+| Recorded events (all periods) | 234,637 |
+| Regulation and extra-time events | 234,531 |
+| Shoot-out events retained separately | 106 |
+| Players in source rosters | 829 |
+| Team-match rows | 128 |
+| Player-match rows with events (periods 1–4) | 1,996 |
+| Upstream JSON files (including inventory) | 130 |
+| Quality checks | 21/21 |
+| Automated unit and real-snapshot tests | 14/14 |
+
+Actual run: see [quality report](snapshot/quality_report.json), [test log](snapshot/test_results.txt), and [rebuild verification](snapshot/rebuild_verification.txt). Source snapshot pinned to the revision in [source.json](source.json).
+
+## Architecture
+
+```mermaid
+flowchart LR
+   A[StatsBomb JSON at pinned Git commit] --> B[Bronze: verified local cache]
+   B --> C[Silver: typed relational SQLite]
+   C --> D{21 quality checks}
+   D -->|Pass| E[Gold: team-match and player-match SQL marts]
+   E --> F[CSV exports and Power BI model template]
+   D -->|Fail| G[Quality report; do not promote warehouse]
+```
+
+- **Bronze:** source inventory, 64 event files, 64 lineup files, SHA-256, retrieval timestamp; resumable downloads and retries.
+- **Silver:** dimensional tables, roster bridge, normalized event fact; primary/foreign keys and a rebuild into a temporary database.
+- **Gold:** SQL views and UTF-8 CSVs, separate event detail. Period 5 excluded from aggregate performance metrics.
+- **Validation:** coverage, referential integrity, event count reconciliation, shot xG checks, pass completion, score reconciliation including own goals.
+
+## Run locally
+
+Python 3.11+ (tested with Python 3.12); standard library only. Internet access required for initial acquisition (~201 MB JSON). Allow at least 500 MB of free disk space. No API credentials.
+
+```bash
+python -m fdp run
+python -m unittest discover -s tests -v
+```
+
+Run full integration checks after building:
+
+```bash
+FDP_REAL_DATA=1 python -m unittest discover -s tests -v
+```
+
+PowerShell:
+
+```powershell
+$env:FDP_REAL_DATA="1"
+python -m unittest discover -s tests -v
+```
+
+Separate stages: `python -m fdp fetch`, `python -m fdp verify`, `python -m fdp build`. Use `--skip-event-csv` for aggregate-only CSV exports (the SQLite database still retains all events). `--refresh` fetches the same pinned revision, not newer live fixtures. `--raw` and `--out` select alternative directories; the included real integration tests expect the default paths.
+
+### Outputs (generated locally, intentionally not committed)
+
+- `data/raw/manifest.json`: source hashes and retrieval metadata.
+- `output/football.sqlite`: relational warehouse.
+- `output/quality_report.json`: validation audit and coverage.
+- `output/bi/`: dimensions, roster bridge, team-match, player-match, event detail and provenance CSVs.
+
+A failed quality gate leaves the prior database in place and writes a failing report; check the command's exit code and report before consuming outputs. A failed transfer can be resumed. The warehouse rebuild is deterministic in analytical outputs, not yet an incremental merge into a persistent cloud warehouse.
+
+## Roadmap — not implemented yet
+
+1. **Phase 1**: source, warehouse, validated analytical exports — complete locally.
+2. **Phase 2**: automated GitHub CI/manual full validation, a multi-competition incremental manifest/merge strategy, monitoring and operational run history. The included workflow is configured but not yet executed on GitHub.
+3. **Phase 3**: actual Azure storage/compute deployment, managed identity and cost review (no resources provisioned).
+4. **Phase 4**: Power BI report with model, measures and refresh against the deployed layer. Preparation guide and DAX starters are included; no PBIX has been produced.
+5. Portfolio case study on Framer, once the implementation is mature.
+
+No private football-club data is used. Raw datasets, event exports and database outputs remain local; they can be independently regenerated from the original source.
